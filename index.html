@@ -1,0 +1,2175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Athithyan P — AI & Full-Stack Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=JetBrains+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --cream: #f0ebe3;
+        --ink: #0d0d0d;
+        --rust: #c8410a;
+        --rust-light: #e8581e;
+        --muted: #6b6560;
+        --card-bg: #f7f3ed;
+        --border: rgba(13, 13, 13, 0.12);
+        --mono: "JetBrains Mono", monospace;
+        --display: "Bebas Neue", sans-serif;
+        --body: "DM Sans", sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--cream);
+        color: var(--ink);
+        font-family: var(--body);
+        font-size: 16px;
+        line-height: 1.6;
+        overflow-x: hidden;
+        cursor: none;
+      }
+
+      /* ── CURSOR ── */
+      .cursor {
+        position: fixed;
+        pointer-events: none;
+        z-index: 9999;
+        mix-blend-mode: multiply;
+      }
+      .cursor-dot {
+        width: 8px;
+        height: 8px;
+        background: var(--rust);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        transition: transform 0.1s;
+      }
+      .cursor-ring {
+        width: 36px;
+        height: 36px;
+        border: 1.5px solid var(--rust);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        transition:
+          transform 0.18s ease,
+          width 0.2s,
+          height 0.2s;
+        opacity: 0.6;
+      }
+      body:hover .cursor-dot {
+        transform: translate(-50%, -50%) scale(1);
+      }
+
+      /* ── NAV ── */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.4rem 4rem;
+        mix-blend-mode: multiply;
+      }
+      .nav-logo {
+        font-family: var(--display);
+        font-size: 1.6rem;
+        letter-spacing: 2px;
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .nav-links {
+        display: flex;
+        gap: 2.5rem;
+        list-style: none;
+      }
+      .nav-links a {
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .nav-links a:hover {
+        color: var(--rust);
+      }
+
+      /* ── HERO ── */
+      .hero {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-left {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 0 4rem 5rem;
+        position: relative;
+        z-index: 2;
+      }
+      .hero-tag {
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--rust);
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+      }
+      .hero-tag::before {
+        content: "";
+        display: inline-block;
+        width: 30px;
+        height: 1px;
+        background: var(--rust);
+      }
+      .hero-name {
+        font-family: var(--display);
+        font-size: clamp(5rem, 10vw, 9rem);
+        line-height: 0.92;
+        letter-spacing: 2px;
+        color: var(--ink);
+        margin-bottom: 2rem;
+      }
+      .hero-name span {
+        color: var(--rust);
+      }
+      .hero-desc {
+        font-size: 1rem;
+        color: var(--muted);
+        max-width: 420px;
+        line-height: 1.75;
+        margin-bottom: 2.5rem;
+        font-weight: 300;
+      }
+      .hero-ctas {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+      }
+      .btn-primary {
+        background: var(--ink);
+        color: var(--cream);
+        padding: 0.8rem 2rem;
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        text-decoration: none;
+        border: none;
+        cursor: none;
+        transition:
+          background 0.25s,
+          color 0.25s;
+      }
+      .btn-primary:hover {
+        background: var(--rust);
+      }
+      .btn-outline {
+        border: 1.5px solid var(--ink);
+        color: var(--ink);
+        padding: 0.78rem 2rem;
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        text-decoration: none;
+        cursor: none;
+        transition:
+          border-color 0.25s,
+          color 0.25s;
+      }
+      .btn-outline:hover {
+        border-color: var(--rust);
+        color: var(--rust);
+      }
+
+      .hero-right {
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-right-inner {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .hero-bg-text {
+        font-family: var(--display);
+        font-size: 30vw;
+        color: rgba(13, 13, 13, 0.04);
+        line-height: 1;
+        user-select: none;
+        position: absolute;
+        right: -2rem;
+        bottom: -1rem;
+        letter-spacing: -4px;
+      }
+      .hero-card {
+        background: var(--ink);
+        color: var(--cream);
+        padding: 3rem 2.5rem;
+        width: 340px;
+        position: relative;
+        z-index: 1;
+        animation: floatCard 6s ease-in-out infinite;
+      }
+      @keyframes floatCard {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-16px);
+        }
+      }
+      .hero-card .card-label {
+        font-family: var(--mono);
+        font-size: 0.65rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--rust-light);
+        margin-bottom: 1.5rem;
+      }
+      .hero-card .card-stat {
+        font-family: var(--display);
+        font-size: 4.5rem;
+        line-height: 1;
+        margin-bottom: 0.4rem;
+      }
+      .hero-card .card-stat span {
+        font-family: var(--body);
+        font-size: 1rem;
+        font-weight: 300;
+        opacity: 0.6;
+        display: block;
+        margin-bottom: 1.5rem;
+      }
+      .hero-card .stack-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-top: 1rem;
+      }
+      .stack-chip {
+        font-family: var(--mono);
+        font-size: 0.6rem;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        border: 1px solid rgba(240, 235, 227, 0.2);
+        padding: 0.25rem 0.65rem;
+        color: rgba(240, 235, 227, 0.6);
+      }
+
+      /* ── SCROLL MARQUEE ── */
+      .marquee-strip {
+        background: var(--ink);
+        padding: 0.9rem 0;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+      .marquee-inner {
+        display: inline-flex;
+        animation: marquee 22s linear infinite;
+        gap: 0;
+      }
+      .marquee-inner span {
+        font-family: var(--display);
+        font-size: 1.2rem;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--cream);
+        padding: 0 2.5rem;
+      }
+      .marquee-inner .dot {
+        color: var(--rust);
+        padding: 0;
+      }
+      @keyframes marquee {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* ── SECTION HEADERS ── */
+      .section-label {
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--rust);
+        margin-bottom: 0.6rem;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+      .section-label::before {
+        content: "";
+        width: 24px;
+        height: 1px;
+        background: var(--rust);
+      }
+      .section-title {
+        font-family: var(--display);
+        font-size: clamp(3rem, 6vw, 5.5rem);
+        line-height: 0.95;
+        letter-spacing: 2px;
+        margin-bottom: 1rem;
+      }
+
+      /* ── ABOUT ── */
+      #about {
+        padding: 7rem 4rem;
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 5rem;
+        align-items: start;
+      }
+      .about-left .section-title {
+        margin-bottom: 2rem;
+      }
+      .about-info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+        margin-top: 2rem;
+      }
+      .info-item .info-label {
+        font-family: var(--mono);
+        font-size: 0.62rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 0.3rem;
+      }
+      .info-item .info-val {
+        font-size: 0.92rem;
+        color: var(--ink);
+        font-weight: 500;
+      }
+      .info-item .info-val a {
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .info-item .info-val a:hover {
+        color: var(--rust);
+      }
+
+      .about-right {
+        padding-top: 1rem;
+      }
+      .about-text {
+        font-size: 1.05rem;
+        line-height: 1.85;
+        color: var(--muted);
+        font-weight: 300;
+        margin-bottom: 2.5rem;
+      }
+      .about-text strong {
+        color: var(--ink);
+        font-weight: 500;
+      }
+      .stats-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        border-top: 1px solid var(--border);
+        padding-top: 2rem;
+      }
+      .stat-item .stat-num {
+        font-family: var(--display);
+        font-size: 3rem;
+        color: var(--rust);
+        line-height: 1;
+      }
+      .stat-item .stat-label {
+        font-family: var(--mono);
+        font-size: 0.62rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-top: 0.3rem;
+      }
+
+      /* ── SKILLS ── */
+      #skills {
+        background: var(--ink);
+        padding: 7rem 4rem;
+        color: var(--cream);
+      }
+      #skills .section-label {
+        color: var(--rust-light);
+      }
+      #skills .section-label::before {
+        background: var(--rust-light);
+      }
+      #skills .section-title {
+        color: var(--cream);
+        margin-bottom: 3.5rem;
+      }
+
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1px;
+        background: rgba(240, 235, 227, 0.08);
+      }
+      .skill-item {
+        background: var(--ink);
+        padding: 2rem 1.8rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+        transition: background 0.25s;
+        border: 1px solid rgba(240, 235, 227, 0.06);
+      }
+      .skill-item:hover {
+        background: #1a1a1a;
+      }
+      .skill-icon {
+        font-size: 1.8rem;
+        color: var(--rust-light);
+      }
+      .skill-name {
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--cream);
+        font-weight: 700;
+      }
+      .skill-bar-bg {
+        height: 2px;
+        background: rgba(240, 235, 227, 0.1);
+        margin-top: 0.5rem;
+      }
+      .skill-bar-fill {
+        height: 100%;
+        background: var(--rust);
+        transform-origin: left;
+        transform: scaleX(0);
+        transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .skill-item.visible .skill-bar-fill {
+        transform: scaleX(1);
+      }
+
+      /* ── EXPERIENCE ── */
+      #resume {
+        padding: 7rem 4rem;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+      }
+      .resume-col h3 {
+        font-family: var(--display);
+        font-size: 1.8rem;
+        letter-spacing: 2px;
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 2px solid var(--ink);
+      }
+      .timeline {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+      .timeline-item {
+        position: relative;
+        padding: 0 0 2.5rem 2.5rem;
+        border-left: 1px solid var(--border);
+        opacity: 0;
+        transform: translateY(20px);
+        transition:
+          opacity 0.5s,
+          transform 0.5s;
+      }
+      .timeline-item.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .timeline-item::before {
+        content: "";
+        position: absolute;
+        left: -5px;
+        top: 4px;
+        width: 9px;
+        height: 9px;
+        background: var(--rust);
+        border-radius: 50%;
+      }
+      .tl-date {
+        font-family: var(--mono);
+        font-size: 0.65rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--rust);
+        margin-bottom: 0.4rem;
+      }
+      .tl-title {
+        font-size: 1.05rem;
+        font-weight: 500;
+        color: var(--ink);
+        margin-bottom: 0.2rem;
+      }
+      .tl-org {
+        font-size: 0.85rem;
+        color: var(--muted);
+        margin-bottom: 0.7rem;
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        letter-spacing: 1px;
+      }
+      .tl-desc {
+        font-size: 0.9rem;
+        color: var(--muted);
+        line-height: 1.7;
+        font-weight: 300;
+      }
+
+      /* ── PROJECTS ── */
+      #projects {
+        background: var(--card-bg);
+        padding: 7rem 4rem;
+      }
+      #projects .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 3.5rem;
+      }
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+      }
+      .project-card {
+        background: var(--cream);
+        border: 1px solid var(--border);
+        overflow: hidden;
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+        cursor: none;
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.5s,
+          transform 0.5s,
+          box-shadow 0.3s;
+      }
+      .project-card.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .project-card:hover {
+        box-shadow: 6px 6px 0 var(--ink);
+        transform: translate(-3px, -3px) !important;
+      }
+      .project-thumb {
+        height: 180px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .project-thumb svg {
+        width: 100%;
+        height: 100%;
+      }
+      .project-body {
+        padding: 1.6rem;
+      }
+      .project-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-bottom: 1rem;
+      }
+      .project-tag {
+        font-family: var(--mono);
+        font-size: 0.58rem;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        background: var(--ink);
+        color: var(--cream);
+        padding: 0.2rem 0.6rem;
+      }
+      .project-name {
+        font-size: 1rem;
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+        line-height: 1.4;
+      }
+      .project-desc {
+        font-size: 0.85rem;
+        color: var(--muted);
+        line-height: 1.6;
+        font-weight: 300;
+      }
+
+      /* ── SERVICES ── */
+      #services {
+        background: var(--ink);
+        padding: 7rem 4rem;
+        color: var(--cream);
+      }
+      #services .section-label {
+        color: var(--rust-light);
+      }
+      #services .section-label::before {
+        background: var(--rust-light);
+      }
+      #services .section-title {
+        color: var(--cream);
+        margin-bottom: 3.5rem;
+      }
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+      }
+      .service-card {
+        border: 1px solid rgba(240, 235, 227, 0.1);
+        padding: 2.5rem 2rem;
+        transition:
+          border-color 0.3s,
+          background 0.3s;
+        cursor: none;
+      }
+      .service-card:hover {
+        border-color: var(--rust);
+        background: rgba(200, 65, 10, 0.06);
+      }
+      .service-icon {
+        font-size: 2rem;
+        color: var(--rust-light);
+        margin-bottom: 1.5rem;
+      }
+      .service-num {
+        font-family: var(--display);
+        font-size: 3.5rem;
+        color: rgba(240, 235, 227, 0.06);
+        line-height: 1;
+        float: right;
+        margin-top: -1rem;
+      }
+      .service-name {
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--cream);
+        margin-bottom: 0.7rem;
+        letter-spacing: 0.5px;
+      }
+      .service-desc {
+        font-size: 0.85rem;
+        color: rgba(240, 235, 227, 0.5);
+        line-height: 1.7;
+        font-weight: 300;
+      }
+
+      /* ── CONTACT ── */
+      #contact {
+        padding: 7rem 4rem;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5rem;
+        align-items: start;
+      }
+      .contact-left .section-title {
+        margin-bottom: 1.5rem;
+      }
+      .contact-blurb {
+        font-size: 1rem;
+        color: var(--muted);
+        line-height: 1.75;
+        font-weight: 300;
+        max-width: 400px;
+        margin-bottom: 2.5rem;
+      }
+      .contact-links {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .contact-link {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        text-decoration: none;
+        color: var(--ink);
+        transition: color 0.2s;
+      }
+      .contact-link:hover {
+        color: var(--rust);
+      }
+      .contact-link i {
+        width: 40px;
+        height: 40px;
+        border: 1.5px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.9rem;
+        transition:
+          border-color 0.2s,
+          color 0.2s;
+        flex-shrink: 0;
+      }
+      .contact-link:hover i {
+        border-color: var(--rust);
+        color: var(--rust);
+      }
+      .contact-link span {
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        letter-spacing: 1px;
+      }
+
+      .contact-right {
+        padding-top: 0.5rem;
+      }
+      .form-group {
+        margin-bottom: 1.2rem;
+      }
+      .form-group label {
+        display: block;
+        font-family: var(--mono);
+        font-size: 0.62rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 0.5rem;
+      }
+      .form-group input,
+      .form-group textarea {
+        width: 100%;
+        background: transparent;
+        border: none;
+        border-bottom: 1.5px solid var(--border);
+        padding: 0.7rem 0;
+        font-family: var(--body);
+        font-size: 0.95rem;
+        color: var(--ink);
+        outline: none;
+        transition: border-color 0.2s;
+        resize: none;
+        cursor: none;
+      }
+      .form-group input:focus,
+      .form-group textarea:focus {
+        border-bottom-color: var(--rust);
+      }
+      .form-group input::placeholder,
+      .form-group textarea::placeholder {
+        color: rgba(13, 13, 13, 0.25);
+      }
+      .form-submit {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.8rem;
+        background: var(--ink);
+        color: var(--cream);
+        padding: 1rem 2.5rem;
+        border: none;
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        cursor: none;
+        margin-top: 0.5rem;
+        transition: background 0.2s;
+      }
+      .form-submit:hover {
+        background: var(--rust);
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        background: var(--ink);
+        color: var(--cream);
+        padding: 2.5rem 4rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid rgba(240, 235, 227, 0.08);
+      }
+      footer .f-logo {
+        font-family: var(--display);
+        font-size: 1.4rem;
+        letter-spacing: 3px;
+        color: var(--cream);
+      }
+      footer .f-copy {
+        font-family: var(--mono);
+        font-size: 0.62rem;
+        letter-spacing: 1.5px;
+        color: rgba(240, 235, 227, 0.35);
+      }
+      footer .f-links {
+        display: flex;
+        gap: 1.5rem;
+      }
+      footer .f-links a {
+        font-size: 1rem;
+        color: rgba(240, 235, 227, 0.4);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      footer .f-links a:hover {
+        color: var(--rust-light);
+      }
+
+      /* ── FADE IN ANIMATION ── */
+      .fade-in {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+      .fade-in.visible {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* ── RESPONSIVE ── */
+      @media (max-width: 1024px) {
+        nav {
+          padding: 1.2rem 2rem;
+        }
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .hero-left {
+          padding: 7rem 2rem 4rem;
+          justify-content: flex-end;
+          min-height: 100vh;
+        }
+        .hero-right {
+          display: none;
+        }
+        #about {
+          grid-template-columns: 1fr;
+          gap: 3rem;
+          padding: 5rem 2rem;
+        }
+        #skills {
+          padding: 5rem 2rem;
+        }
+        .skills-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        #resume {
+          grid-template-columns: 1fr;
+          padding: 5rem 2rem;
+        }
+        #projects {
+          padding: 5rem 2rem;
+        }
+        .projects-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        #services {
+          padding: 5rem 2rem;
+        }
+        .services-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        #contact {
+          grid-template-columns: 1fr;
+          padding: 5rem 2rem;
+          gap: 3rem;
+        }
+        footer {
+          flex-direction: column;
+          gap: 1rem;
+          padding: 2rem;
+          text-align: center;
+        }
+      }
+      @media (max-width: 640px) {
+        .skills-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .projects-grid {
+          grid-template-columns: 1fr;
+        }
+        .services-grid {
+          grid-template-columns: 1fr;
+        }
+        .about-info-grid {
+          grid-template-columns: 1fr;
+        }
+        .stats-row {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        nav {
+          padding: 1rem;
+        }
+        .nav-links {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- CUSTOM CURSOR -->
+    <div class="cursor cursor-dot" id="cursorDot"></div>
+    <div class="cursor cursor-ring" id="cursorRing"></div>
+
+    <!-- NAV -->
+    <nav>
+      <a href="#" class="nav-logo">ATHITHYAN</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#resume">Resume</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-left">
+        <div class="hero-tag">AI & Full-Stack Developer</div>
+        <h1 class="hero-name">ATHITHYAN<span>.</span></h1>
+        <p class="hero-desc">
+          Building intelligent systems that solve meaningful problems — from
+          healthcare AI to scalable full-stack applications. Based in
+          <strong>Tamil Nadu, India</strong>.
+        </p>
+        <div class="hero-ctas">
+          <a href="#projects" class="btn-primary">View Projects</a>
+          <a href="Athithyan-P_Resume.pdf" class="btn-outline" download
+            >Download CV</a
+          >
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-right-inner">
+          <div class="hero-bg-text">AP</div>
+          <div class="hero-card">
+            <div class="card-label">// Quick Stats</div>
+            <div class="card-stat">
+              10+
+              <span>Projects Completed</span>
+            </div>
+            <div class="card-stat" style="font-size: 2.8rem">
+              2025
+              <span>Currently at Palette Production</span>
+            </div>
+            <div class="stack-chips">
+              <span class="stack-chip">Python</span>
+              <span class="stack-chip">MERN</span>
+              <span class="stack-chip">ML/AI</span>
+              <span class="stack-chip">Java</span>
+              <span class="stack-chip">Linux VPS</span>
+              <span class="stack-chip">Deep Learning</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee-strip">
+      <div class="marquee-inner">
+        <span>AI & Machine Learning</span><span class="dot">✦</span>
+        <span>MERN Stack</span><span class="dot">✦</span>
+        <span>Healthcare AI</span><span class="dot">✦</span>
+        <span>Backend APIs</span><span class="dot">✦</span>
+        <span>Deep Learning</span><span class="dot">✦</span>
+        <span>Computer Vision</span><span class="dot">✦</span>
+        <span>Full-Stack Dev</span><span class="dot">✦</span>
+        <span>Linux VPS</span><span class="dot">✦</span>
+        <span>AI & Machine Learning</span><span class="dot">✦</span>
+        <span>MERN Stack</span><span class="dot">✦</span>
+        <span>Healthcare AI</span><span class="dot">✦</span>
+        <span>Backend APIs</span><span class="dot">✦</span>
+        <span>Deep Learning</span><span class="dot">✦</span>
+        <span>Computer Vision</span><span class="dot">✦</span>
+        <span>Full-Stack Dev</span><span class="dot">✦</span>
+        <span>Linux VPS</span><span class="dot">✦</span>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="about-left fade-in">
+        <div class="section-label">Who I Am</div>
+        <h2 class="section-title">ABOUT<br />ME.</h2>
+        <div class="about-info-grid">
+          <div class="info-item">
+            <div class="info-label">Full Name</div>
+            <div class="info-val">Athithyan P</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Date of Birth</div>
+            <div class="info-val">September 22, 2005</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Location</div>
+            <div class="info-val">Tiruppur, Tamil Nadu</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Email</div>
+            <div class="info-val">
+              <a href="mailto:athithyanadhi00@gmail.com"
+                >athithyanadhi00@gmail.com</a
+              >
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Phone</div>
+            <div class="info-val">+91 80987 74559</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Status</div>
+            <div class="info-val" style="color: var(--rust)">
+              Available for Freelance
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="about-right fade-in" style="transition-delay: 0.15s">
+        <p class="about-text">
+          I'm a passionate <strong>AI & Data Science student</strong> with a
+          strong interest in building real-world, impactful applications. I
+          specialise in
+          <strong>Python, Java, and MERN stack development</strong>, and enjoy
+          solving complex problems through clean, scalable code.
+        </p>
+        <p class="about-text">
+          I've worked on innovative projects including
+          <strong>drug efficacy prediction</strong>, hand sign language
+          recognition, and enhancing large language models with medical
+          knowledge. My goal is to build intelligent systems that solve
+          meaningful problems — especially in
+          <strong>healthcare and real-world automation</strong>.
+        </p>
+        <div class="stats-row">
+          <div class="stat-item">
+            <div class="stat-num">10+</div>
+            <div class="stat-label">Projects</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">2</div>
+            <div class="stat-label">Internships</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">4+</div>
+            <div class="stat-label">Years Coding</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-label">Technical Stack</div>
+      <h2 class="section-title">MY SKILLS.</h2>
+      <div class="skills-grid">
+        <div class="skill-item">
+          <div class="skill-icon"><i class="fab fa-python"></i></div>
+          <div class="skill-name">Python</div>
+          <div class="skill-bar-bg">
+            <div class="skill-bar-fill" style="--w: 0.92"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon"><i class="fab fa-java"></i></div>
+          <div class="skill-name">Java</div>
+          <div class="skill-bar-bg">
+            <div class="skill-bar-fill" style="--w: 0.8"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon"><i class="fab fa-react"></i></div>
+          <div class="skill-name">React.js</div>
+          <div class="skill-bar-bg">
+            <div class="skill-bar-fill" style="--w: 0.88"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon"><i class="fab fa-js-square"></i></div>
+          <div class="skill-name">JavaScript</div>
+          <div class="skill-bar-bg">
+            <div class="skill-bar-fill" style="--w: 0.85"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon"><i class="fab fa-node-js"></i></div>
+          <div class="skill-name">Node.js</div>
+          <div class="skill-bar-bg">
+            <div class="skill-bar-fill" style="--w: 0.83"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon"><i class="fas fa-database"></i></div>
+          <div class="skill-name">MongoDB</div>
+          <div class="skill-bar-bg">
+            <div class="skill-bar-fill" style="--w: 0.82"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon"><i class="fas fa-brain"></i></div>
+          <div class="skill-name">Machine Learning</div>
+          <div class="skill-bar-bg">
+            <div class="skill-bar-fill" style="--w: 0.87"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon"><i class="fab fa-linux"></i></div>
+          <div class="skill-name">Linux VPS</div>
+          <div class="skill-bar-bg">
+            <div class="skill-bar-fill" style="--w: 0.75"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon"><i class="fas fa-eye"></i></div>
+          <div class="skill-name">Computer Vision</div>
+          <div class="skill-bar-bg">
+            <div class="skill-bar-fill" style="--w: 0.8"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon"><i class="fas fa-server"></i></div>
+          <div class="skill-name">Express.js</div>
+          <div class="skill-bar-bg">
+            <div class="skill-bar-fill" style="--w: 0.84"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon"><i class="fas fa-shield-alt"></i></div>
+          <div class="skill-name">Auth & Security</div>
+          <div class="skill-bar-bg">
+            <div class="skill-bar-fill" style="--w: 0.78"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-icon"><i class="fab fa-git-alt"></i></div>
+          <div class="skill-name">Git & GitHub</div>
+          <div class="skill-bar-bg">
+            <div class="skill-bar-fill" style="--w: 0.9"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESUME -->
+    <section id="resume">
+      <div class="resume-col fade-in">
+        <div class="section-label">Career</div>
+        <h2
+          class="section-title"
+          style="font-size: 2.8rem; margin-bottom: 2rem"
+        >
+          EXPERI<br />ENCE.
+        </h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="tl-date">2025 — Present</div>
+            <div class="tl-title">Full Stack Developer</div>
+            <div class="tl-org">Palette Production</div>
+            <div class="tl-desc">
+              Building scalable web applications, backend APIs, and
+              authentication systems. Deployed full-stack apps on Linux VPS
+              using SSH, PM2, and Nginx for production environments.
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-date">2025 (2 Months)</div>
+            <div class="tl-title">MERN Stack Developer Intern</div>
+            <div class="tl-org">AMYPO</div>
+            <div class="tl-desc">
+              Built full-stack applications using MongoDB, Express.js, React.js,
+              and Node.js. Developed responsive UI components and integrated
+              backend APIs for dynamic data handling.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="resume-col fade-in" style="transition-delay: 0.15s">
+        <div class="section-label">Education</div>
+        <h2
+          class="section-title"
+          style="font-size: 2.8rem; margin-bottom: 2rem"
+        >
+          EDUCA<br />TION.
+        </h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="tl-date">2022 — 2026</div>
+            <div class="tl-title">B.Tech — AI & Data Science</div>
+            <div class="tl-org">Kathir College of Engineering</div>
+            <div class="tl-desc">
+              Pursuing undergraduate degree with focus on Machine Learning, Data
+              Science, and Full Stack Development. Actively involved in
+              hackathons and real-time AI projects.
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-date">2021 — 2022</div>
+            <div class="tl-title">Higher Secondary (12th Grade)</div>
+            <div class="tl-org">Government Higher Secondary School</div>
+            <div class="tl-desc">
+              Completed higher secondary education with a focus on Mathematics
+              and Computer Science.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="section-header fade-in">
+        <div>
+          <div class="section-label">Portfolio</div>
+          <h2 class="section-title">PROJECTS.</h2>
+        </div>
+      </div>
+      <div class="projects-grid">
+        <!-- Drug Efficacy -->
+        <div class="project-card">
+          <div class="project-thumb" style="background: #1a1a2e">
+            <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+              <rect width="400" height="180" fill="#1a1a2e" />
+              <circle cx="80" cy="70" r="16" fill="#00b4d8" opacity=".85" />
+              <circle cx="160" cy="110" r="12" fill="#48cae4" opacity=".7" />
+              <circle cx="230" cy="55" r="20" fill="#0077b6" opacity=".9" />
+              <circle cx="300" cy="95" r="14" fill="#00b4d8" opacity=".75" />
+              <line
+                x1="80"
+                y1="70"
+                x2="160"
+                y2="110"
+                stroke="#48cae4"
+                stroke-width="2"
+                opacity=".5"
+              />
+              <line
+                x1="80"
+                y1="70"
+                x2="230"
+                y2="55"
+                stroke="#48cae4"
+                stroke-width="2"
+                opacity=".5"
+              />
+              <line
+                x1="160"
+                y1="110"
+                x2="300"
+                y2="95"
+                stroke="#48cae4"
+                stroke-width="2"
+                opacity=".4"
+              />
+              <rect
+                x="310"
+                y="110"
+                width="22"
+                height="55"
+                rx="3"
+                fill="#00b4d8"
+                opacity=".7"
+              />
+              <rect
+                x="338"
+                y="78"
+                width="22"
+                height="87"
+                rx="3"
+                fill="#0077b6"
+                opacity=".85"
+              />
+              <rect
+                x="366"
+                y="92"
+                width="22"
+                height="73"
+                rx="3"
+                fill="#48cae4"
+                opacity=".7"
+              />
+              <text
+                x="200"
+                y="160"
+                fill="rgba(255,255,255,0.35)"
+                font-size="10"
+                font-family="monospace"
+                text-anchor="middle"
+              >
+                accuracy: 94.2%
+              </text>
+            </svg>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="project-tag">Python</span
+              ><span class="project-tag">ML</span
+              ><span class="project-tag">Healthcare</span>
+            </div>
+            <div class="project-name">Drug Efficacy Prediction</div>
+            <div class="project-desc">
+              ML model predicting asthma drug effectiveness using patient data.
+              Optimised with Random Forest & hyperparameter tuning — 94.2%
+              accuracy.
+            </div>
+          </div>
+        </div>
+
+        <!-- Hand Sign -->
+        <div class="project-card">
+          <div class="project-thumb" style="background: #1b1b2f">
+            <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+              <rect width="400" height="180" fill="#1b1b2f" />
+              <g transform="translate(50,10)" opacity=".9">
+                <ellipse
+                  cx="100"
+                  cy="120"
+                  rx="50"
+                  ry="40"
+                  fill="#7c3aed"
+                  opacity=".7"
+                />
+                <ellipse
+                  cx="48"
+                  cy="95"
+                  rx="12"
+                  ry="28"
+                  fill="#7c3aed"
+                  opacity=".75"
+                  transform="rotate(-25 48 95)"
+                />
+                <ellipse
+                  cx="74"
+                  cy="55"
+                  rx="11"
+                  ry="34"
+                  fill="#8b5cf6"
+                  opacity=".8"
+                />
+                <ellipse
+                  cx="100"
+                  cy="46"
+                  rx="11"
+                  ry="38"
+                  fill="#8b5cf6"
+                  opacity=".8"
+                />
+                <ellipse
+                  cx="128"
+                  cy="53"
+                  rx="10"
+                  ry="34"
+                  fill="#8b5cf6"
+                  opacity=".75"
+                />
+                <ellipse
+                  cx="152"
+                  cy="72"
+                  rx="9"
+                  ry="26"
+                  fill="#7c3aed"
+                  opacity=".7"
+                />
+              </g>
+              <rect
+                x="55"
+                y="10"
+                width="150"
+                height="150"
+                rx="6"
+                fill="none"
+                stroke="#a78bfa"
+                stroke-width="1.5"
+                stroke-dasharray="6 4"
+                opacity=".5"
+              />
+              <rect
+                x="60"
+                y="150"
+                width="70"
+                height="16"
+                rx="3"
+                fill="#7c3aed"
+                opacity=".8"
+              />
+              <text
+                x="95"
+                y="162"
+                fill="#fff"
+                font-size="9"
+                font-family="monospace"
+                text-anchor="middle"
+              >
+                HELLO ✓
+              </text>
+              <text
+                x="290"
+                y="95"
+                fill="#a78bfa"
+                font-size="48"
+                font-family="monospace"
+                text-anchor="middle"
+                font-weight="bold"
+              >
+                H
+              </text>
+              <text
+                x="290"
+                y="150"
+                fill="rgba(255,255,255,0.3)"
+                font-size="9"
+                font-family="monospace"
+                text-anchor="middle"
+              >
+                acc: 98.3%
+              </text>
+            </svg>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="project-tag">MediaPipe</span
+              ><span class="project-tag">SVM</span
+              ><span class="project-tag">CV</span>
+            </div>
+            <div class="project-name">Hand Sign Language Detection</div>
+            <div class="project-desc">
+              Real-time hand gesture recognition converting signs to text.
+              Achieves 98.3% accuracy using MediaPipe landmarks and SVM
+              classifier.
+            </div>
+          </div>
+        </div>
+
+        <!-- Chest X-Ray -->
+        <div class="project-card">
+          <div class="project-thumb" style="background: #080808">
+            <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+              <rect width="400" height="180" fill="#0a0a0a" />
+              <rect
+                x="20"
+                y="10"
+                width="185"
+                height="160"
+                rx="4"
+                fill="rgba(255,255,255,.02)"
+                stroke="rgba(255,255,255,.07)"
+                stroke-width="1"
+              />
+              <rect
+                x="115"
+                y="15"
+                width="9"
+                height="145"
+                rx="3"
+                fill="rgba(255,255,255,.1)"
+              />
+              <ellipse
+                cx="72"
+                cy="95"
+                rx="42"
+                ry="60"
+                fill="rgba(226,232,240,.15)"
+                opacity=".9"
+              />
+              <ellipse
+                cx="158"
+                cy="95"
+                rx="42"
+                ry="60"
+                fill="rgba(226,232,240,.15)"
+                opacity=".9"
+              />
+              <ellipse
+                cx="74"
+                cy="88"
+                rx="26"
+                ry="22"
+                fill="rgba(239,68,68,.25)"
+                stroke="#ef4444"
+                stroke-width="1.5"
+                stroke-dasharray="4 3"
+              />
+              <rect
+                x="40"
+                y="125"
+                width="72"
+                height="13"
+                rx="3"
+                fill="#ef4444"
+                opacity=".85"
+              />
+              <text
+                x="76"
+                y="135"
+                fill="#fff"
+                font-size="8"
+                font-family="monospace"
+                text-anchor="middle"
+              >
+                Pneumonia 96%
+              </text>
+              <g font-size="8" font-family="monospace">
+                <text
+                  x="222"
+                  y="45"
+                  fill="rgba(255,255,255,.4)"
+                  text-anchor="middle"
+                >
+                  DISEASES
+                </text>
+                <text x="222" y="68" fill="rgba(255,255,255,.65)">
+                  Pneumonia
+                </text>
+                <rect
+                  x="310"
+                  y="58"
+                  width="40"
+                  height="7"
+                  rx="3"
+                  fill="#ef4444"
+                  opacity=".7"
+                />
+                <text x="222" y="88" fill="rgba(255,255,255,.65)">
+                  Tuberculosis
+                </text>
+                <rect
+                  x="310"
+                  y="78"
+                  width="30"
+                  height="7"
+                  rx="3"
+                  fill="#f59e0b"
+                  opacity=".7"
+                />
+                <text x="222" y="108" fill="rgba(255,255,255,.65)">
+                  Effusion
+                </text>
+                <rect
+                  x="310"
+                  y="98"
+                  width="22"
+                  height="7"
+                  rx="3"
+                  fill="#22c55e"
+                  opacity=".7"
+                />
+              </g>
+              <text
+                x="290"
+                y="155"
+                fill="rgba(255,255,255,.3)"
+                font-size="8"
+                font-family="monospace"
+                text-anchor="middle"
+              >
+                Acc: 94.8%
+              </text>
+            </svg>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="project-tag">CNN</span
+              ><span class="project-tag">Grad-CAM</span
+              ><span class="project-tag">Healthcare AI</span>
+            </div>
+            <div class="project-name">Chest X-Ray Disease Detection</div>
+            <div class="project-desc">
+              Offline deep learning model detecting multiple lung diseases. Uses
+              Grad-CAM for explainable AI diagnostics — 94.8% accuracy.
+            </div>
+          </div>
+        </div>
+
+        <!-- Skin Disease -->
+        <div class="project-card">
+          <div class="project-thumb" style="background: #2d1b3d">
+            <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+              <rect width="400" height="180" fill="#2d1b3d" />
+              <ellipse
+                cx="140"
+                cy="95"
+                rx="78"
+                ry="72"
+                fill="rgba(244,162,97,.2)"
+              />
+              <rect
+                x="102"
+                y="58"
+                width="55"
+                height="50"
+                rx="4"
+                fill="none"
+                stroke="#f4a261"
+                stroke-width="1.5"
+                stroke-dasharray="5 3"
+                opacity=".8"
+              />
+              <rect
+                x="158"
+                y="80"
+                width="50"
+                height="45"
+                rx="4"
+                fill="none"
+                stroke="#e63946"
+                stroke-width="1.5"
+                stroke-dasharray="5 3"
+                opacity=".8"
+              />
+              <rect
+                x="100"
+                y="44"
+                width="60"
+                height="16"
+                rx="3"
+                fill="#f4a261"
+                opacity=".85"
+              />
+              <text
+                x="130"
+                y="56"
+                fill="#fff"
+                font-size="9"
+                font-family="monospace"
+                text-anchor="middle"
+              >
+                Eczema 87%
+              </text>
+              <rect
+                x="156"
+                y="67"
+                width="55"
+                height="14"
+                rx="3"
+                fill="#e63946"
+                opacity=".85"
+              />
+              <text
+                x="183"
+                y="78"
+                fill="#fff"
+                font-size="8"
+                font-family="monospace"
+                text-anchor="middle"
+              >
+                Melanoma 92%
+              </text>
+              <g transform="translate(290,40)" opacity=".7">
+                <rect
+                  x="0"
+                  y="0"
+                  width="14"
+                  height="100"
+                  rx="3"
+                  fill="#9d4edd"
+                  opacity=".6"
+                />
+                <rect
+                  x="20"
+                  y="12"
+                  width="14"
+                  height="80"
+                  rx="3"
+                  fill="#9d4edd"
+                  opacity=".7"
+                />
+                <rect
+                  x="40"
+                  y="22"
+                  width="14"
+                  height="65"
+                  rx="3"
+                  fill="#c77dff"
+                  opacity=".7"
+                />
+                <rect
+                  x="60"
+                  y="35"
+                  width="14"
+                  height="48"
+                  rx="3"
+                  fill="#e0aaff"
+                  opacity=".8"
+                />
+                <text
+                  x="36"
+                  y="120"
+                  fill="rgba(255,255,255,.35)"
+                  font-size="8"
+                  font-family="monospace"
+                  text-anchor="middle"
+                >
+                  CNN Layers
+                </text>
+              </g>
+            </svg>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="project-tag">CNN</span
+              ><span class="project-tag">Deep Learning</span
+              ><span class="project-tag">Healthcare</span>
+            </div>
+            <div class="project-name">Skin Disease Detection</div>
+            <div class="project-desc">
+              AI-based CNN model classifying various skin diseases from images
+              including Eczema and Melanoma detection with high confidence
+              scores.
+            </div>
+          </div>
+        </div>
+
+        <!-- E-Commerce -->
+        <div class="project-card">
+          <div class="project-thumb" style="background: #064e3b">
+            <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+              <rect width="400" height="180" fill="#064e3b" />
+              <rect
+                x="30"
+                y="20"
+                width="340"
+                height="145"
+                rx="8"
+                fill="rgba(0,0,0,.4)"
+                stroke="rgba(255,255,255,.1)"
+                stroke-width="1"
+              />
+              <rect
+                x="30"
+                y="20"
+                width="340"
+                height="24"
+                rx="8"
+                fill="rgba(0,0,0,.5)"
+              />
+              <circle cx="50" cy="32" r="4" fill="#ff5f57" />
+              <circle cx="64" cy="32" r="4" fill="#febc2e" />
+              <circle cx="78" cy="32" r="4" fill="#28c840" />
+              <rect
+                x="40"
+                y="55"
+                width="95"
+                height="80"
+                rx="5"
+                fill="rgba(255,255,255,.06)"
+                stroke="rgba(255,255,255,.06)"
+              />
+              <rect
+                x="148"
+                y="55"
+                width="95"
+                height="80"
+                rx="5"
+                fill="rgba(255,255,255,.06)"
+                stroke="rgba(255,255,255,.06)"
+              />
+              <rect
+                x="50"
+                y="63"
+                width="75"
+                height="45"
+                rx="3"
+                fill="#10b981"
+                opacity=".3"
+              />
+              <rect
+                x="158"
+                y="63"
+                width="75"
+                height="45"
+                rx="3"
+                fill="#10b981"
+                opacity=".3"
+              />
+              <rect
+                x="260"
+                y="55"
+                width="98"
+                height="80"
+                rx="5"
+                fill="rgba(0,0,0,.3)"
+                stroke="rgba(255,255,255,.08)"
+              />
+              <text
+                x="309"
+                y="78"
+                fill="rgba(255,255,255,.4)"
+                font-size="8"
+                font-family="monospace"
+                text-anchor="middle"
+              >
+                SALES TODAY
+              </text>
+              <text
+                x="309"
+                y="108"
+                fill="#10b981"
+                font-size="26"
+                font-family="monospace"
+                text-anchor="middle"
+                font-weight="bold"
+              >
+                ₹84k
+              </text>
+              <text
+                x="309"
+                y="124"
+                fill="rgba(255,255,255,.3)"
+                font-size="8"
+                font-family="monospace"
+                text-anchor="middle"
+              >
+                ↑ 12% vs yesterday
+              </text>
+            </svg>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="project-tag">MERN</span
+              ><span class="project-tag">MongoDB Atlas</span
+              ><span class="project-tag">Full-Stack</span>
+            </div>
+            <div class="project-name">E-Commerce Web Application</div>
+            <div class="project-desc">
+              Full-stack app with authentication, cart management, admin
+              dashboard, and RESTful API. Deployed on Render & Netlify.
+            </div>
+          </div>
+        </div>
+
+        <!-- MEDI TIMER -->
+        <div class="project-card">
+          <div class="project-thumb" style="background: #0f4c75">
+            <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+              <rect width="400" height="180" fill="#0f3d5e" />
+              <g transform="translate(100,30)">
+                <rect
+                  x="0"
+                  y="20"
+                  width="140"
+                  height="55"
+                  rx="26"
+                  fill="#e84393"
+                  opacity=".9"
+                />
+                <rect
+                  x="0"
+                  y="20"
+                  width="70"
+                  height="55"
+                  rx="26"
+                  fill="#f06292"
+                />
+                <rect
+                  x="67"
+                  y="17"
+                  width="4"
+                  height="61"
+                  fill="rgba(255,255,255,.3)"
+                  rx="2"
+                />
+              </g>
+              <circle
+                cx="200"
+                cy="130"
+                r="42"
+                fill="none"
+                stroke="rgba(255,255,255,.2)"
+                stroke-width="2.5"
+              />
+              <circle cx="200" cy="130" r="4" fill="#fff" />
+              <line
+                x1="200"
+                y1="130"
+                x2="200"
+                y2="97"
+                stroke="#fff"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              />
+              <line
+                x1="200"
+                y1="130"
+                x2="220"
+                y2="140"
+                stroke="#e84393"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              />
+              <polyline
+                points="100,165 122,165 134,145 148,170 162,152 174,165 280,165"
+                fill="none"
+                stroke="#e84393"
+                stroke-width="2"
+                opacity=".7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="project-tag">Java</span
+              ><span class="project-tag">Swing</span
+              ><span class="project-tag">Healthcare</span>
+            </div>
+            <div class="project-name">MEDI TIMER</div>
+            <div class="project-desc">
+              Desktop healthcare reminder system for medication alerts, diet
+              suggestions, and hydration reminders. Designed for offline
+              healthcare support.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="section-label">What I Offer</div>
+      <h2 class="section-title">SERVICES.</h2>
+      <div class="services-grid">
+        <div class="service-card fade-in">
+          <div class="service-num">01</div>
+          <div class="service-icon"><i class="fas fa-brain"></i></div>
+          <div class="service-name">AI & Machine Learning</div>
+          <div class="service-desc">
+            Building predictive models, classification systems, and intelligent
+            pipelines using Python, scikit-learn, TensorFlow, and PyTorch.
+          </div>
+        </div>
+        <div class="service-card fade-in" style="transition-delay: 0.1s">
+          <div class="service-num">02</div>
+          <div class="service-icon"><i class="fas fa-code"></i></div>
+          <div class="service-name">MERN Stack Development</div>
+          <div class="service-desc">
+            Full-stack web applications with MongoDB, Express.js, React.js, and
+            Node.js — from concept to deployment.
+          </div>
+        </div>
+        <div class="service-card fade-in" style="transition-delay: 0.2s">
+          <div class="service-num">03</div>
+          <div class="service-icon"><i class="fas fa-server"></i></div>
+          <div class="service-name">Backend API Development</div>
+          <div class="service-desc">
+            RESTful APIs, authentication systems, and Linux VPS deployments
+            using Nginx, PM2, and SSH workflows.
+          </div>
+        </div>
+        <div class="service-card fade-in" style="transition-delay: 0.3s">
+          <div class="service-num">04</div>
+          <div class="service-icon"><i class="fas fa-heartbeat"></i></div>
+          <div class="service-name">Healthcare AI Applications</div>
+          <div class="service-desc">
+            Specialised AI solutions for medical imaging, disease detection, and
+            clinical decision support with explainable AI techniques.
+          </div>
+        </div>
+        <div class="service-card fade-in" style="transition-delay: 0.4s">
+          <div class="service-num">05</div>
+          <div class="service-icon"><i class="fas fa-eye"></i></div>
+          <div class="service-name">Computer Vision</div>
+          <div class="service-desc">
+            Real-time object detection, image classification, and gesture
+            recognition using OpenCV, MediaPipe, and CNN architectures.
+          </div>
+        </div>
+        <div class="service-card fade-in" style="transition-delay: 0.5s">
+          <div class="service-num">06</div>
+          <div class="service-icon"><i class="fas fa-shield-alt"></i></div>
+          <div class="service-name">Auth & Security</div>
+          <div class="service-desc">
+            Robust authentication flows, JWT implementation, role-based access
+            control, and secure session management.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="contact-left fade-in">
+        <div class="section-label">Get In Touch</div>
+        <h2 class="section-title">LET'S<br />TALK.</h2>
+        <p class="contact-blurb">
+          Have a project in mind, or want to discuss AI and full-stack
+          development? I'm always open to interesting opportunities and
+          collaborations.
+        </p>
+        <div class="contact-links">
+          <a href="mailto:athithyanadhi00@gmail.com" class="contact-link">
+            <i class="fas fa-envelope"></i>
+            <span>athithyanadhi00@gmail.com</span>
+          </a>
+          <a href="tel:+918098774559" class="contact-link">
+            <i class="fas fa-phone"></i>
+            <span>+91 80987 74559</span>
+          </a>
+          <a href="#" class="contact-link">
+            <i class="fab fa-linkedin"></i>
+            <span>linkedin.com/in/athithyan</span>
+          </a>
+          <a href="#" class="contact-link">
+            <i class="fab fa-github"></i>
+            <span>github.com/athithyan</span>
+          </a>
+        </div>
+      </div>
+      <div class="contact-right fade-in" style="transition-delay: 0.15s">
+        <form onsubmit="return false;">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="John Doe" />
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="john@example.com" />
+          </div>
+          <div class="form-group">
+            <label>Subject</label>
+            <input type="text" placeholder="Project Inquiry" />
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea
+              rows="5"
+              placeholder="Tell me about your project..."
+            ></textarea>
+          </div>
+          <button class="form-submit">
+            Send Message <i class="fas fa-arrow-right"></i>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <span class="f-logo">ATHITHYAN</span>
+      <span class="f-copy">© 2025 — All rights reserved</span>
+      <div class="f-links">
+        <a href="mailto:athithyanadhi00@gmail.com"
+          ><i class="fas fa-envelope"></i
+        ></a>
+        <a href="#"><i class="fab fa-github"></i></a>
+        <a href="#"><i class="fab fa-linkedin"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+      </div>
+    </footer>
+
+    <script>
+      // Custom cursor
+      const dot = document.getElementById("cursorDot");
+      const ring = document.getElementById("cursorRing");
+      let mouseX = 0,
+        mouseY = 0,
+        ringX = 0,
+        ringY = 0;
+      document.addEventListener("mousemove", (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        dot.style.left = mouseX + "px";
+        dot.style.top = mouseY + "px";
+      });
+      function animateRing() {
+        ringX += (mouseX - ringX) * 0.12;
+        ringY += (mouseY - ringY) * 0.12;
+        ring.style.left = ringX + "px";
+        ring.style.top = ringY + "px";
+        requestAnimationFrame(animateRing);
+      }
+      animateRing();
+      document
+        .querySelectorAll(
+          "a, button, .project-card, .service-card, .skill-item",
+        )
+        .forEach((el) => {
+          el.addEventListener("mouseenter", () => {
+            ring.style.width = "56px";
+            ring.style.height = "56px";
+            ring.style.opacity = "0.4";
+          });
+          el.addEventListener("mouseleave", () => {
+            ring.style.width = "36px";
+            ring.style.height = "36px";
+            ring.style.opacity = "0.6";
+          });
+        });
+
+      // Intersection observer for animations
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              // skill bar animation
+              if (entry.target.classList.contains("skill-item")) {
+                const bar = entry.target.querySelector(".skill-bar-fill");
+                if (bar) {
+                  const w =
+                    getComputedStyle(bar).getPropertyValue("--w") || 0.8;
+                  bar.style.width = parseFloat(w) * 100 + "%";
+                }
+              }
+            }
+          });
+        },
+        { threshold: 0.12 },
+      );
+
+      document
+        .querySelectorAll(
+          ".fade-in, .timeline-item, .project-card, .skill-item",
+        )
+        .forEach((el) => {
+          observer.observe(el);
+        });
+
+      // Stagger project cards
+      document.querySelectorAll(".project-card").forEach((card, i) => {
+        card.style.transitionDelay = i * 0.08 + "s";
+      });
+    </script>
+  </body>
+</html>
